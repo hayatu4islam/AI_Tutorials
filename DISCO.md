@@ -22,6 +22,27 @@ This repository supplies:
 ✔ A sample dataset (example_patient_data.xlsx) with simulated patient records.</br>
 ✔ Documentation and field descriptions.</br>
 
+
+## 📥 Get Started
+🔹 1. Clone the repository
+
+```
+git clone https://github.com/liusylab/Disco_model_external_validation.git
+cd Disco_model_external_validation
+
+```
+
+## 📊 Using the Tool With Sample Data
+A built-in example dataset — example_patient_data.xlsx — contains 100 rows of simulated clinical features (46 columns plus headers).
+
+## 💡 Run the validation with sample data
+```
+Rscript external_validation.R example_patient_data.xlsx
+
+```
+
+
+
 ## 1. Clinical Motivation
 Early neurological change after stroke carries prognostic information beyond baseline severity alone.
 
@@ -98,6 +119,10 @@ df$delta_NIHSS <- df$NIHSS_followup - df$NIHSS_baseline
 pip install -r requirements.txt
 ```
 
+
+
+
+
 ### 4.2 Preprocess Data
 ```
 Rscript ./external_validation.R example_patient_data.xlsx
@@ -115,7 +140,16 @@ In practical terms, the script:
 * It selects the columns needed for the DISCO model predictions (e.g., stroke recurrence, mortality).
 * If outcomes aren't present in your data, placeholders (typically 0) are used so the script still runs.
 ### 3. Runs the machine learning models
-* 
+* For each outcome of interest (e.g., `m3_stroke`, `y1_stroke`, `m3_death`, `y1_death`, `m3_mRS_36`, `y1_mRS_36`), the script computes **predicted risk scores** using the previously built DISCO models.
+* Uses `xgboost` or similar R packages for prediction.
+### 4. Calculates performance metrics
+* Evaluates model performance using common measures such as area under the ROC curve (AUC) via the pROC package.
+* Also compute other evaluation statistics (e.g., sensitivity, specificity).
+### 5. Generates an output file
+* Writes a CSV file containing:
+    * Predicted scores for each patient and outcome,
+    * Performance metrics,
+    * A timestamp appended to the filename (e.g., `DISCO_model_external_validation_result{time}.csv`).
 
 
 
@@ -143,23 +177,7 @@ install.packages(c("xgboost", "Matrix", "caret", "readxl", "pROC"))
 Or install via `tidyverse` + individual packages if preferred.
 
 
-## 📥 Get Started
-🔹 1. Clone the repository
 
-```
-git clone https://github.com/liusylab/Disco_model_external_validation.git
-cd Disco_model_external_validation
-
-```
-
-## 📊 Using the Tool With Sample Data
-A built-in example dataset — example_patient_data.xlsx — contains 100 rows of simulated clinical features (46 columns plus headers).
-
-## 💡 Run the validation with sample data
-```
-Rscript external_validation.R example_patient_data.xlsx
-
-```
 
 
 
